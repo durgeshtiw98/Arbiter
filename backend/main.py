@@ -7,7 +7,7 @@ from .data import ROOT, seed
 from .jobs import create_job, get_job
 
 app = FastAPI(title='Arbiter synthetic dispute agent')
-app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:3000', 'http://127.0.0.1:3000'], allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
+app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:3000', 'http://127.0.0.1:3000', 'https://arbiter-two-mu.vercel.app'], allow_methods=['GET', 'POST'], allow_headers=['Content-Type'])
 
 @app.get('/api/health')
 def health():
