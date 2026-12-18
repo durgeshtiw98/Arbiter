@@ -45,3 +45,9 @@ Python 3.11 and the standard library are sufficient. The optional tests use `pyt
 All labels come from `decide()` in `seed.py`: missing or conflicting data, amount limit, repeat history, expired window, confirmed delivery, then refund, in that order. A claim that conflicts with confirmed delivery is not by itself treated as conflicting *stored* evidence. A missing-customer evaluation case has a null customer ID and is labeled for escalation. The input must allow at least one transaction per evaluation case plus one additional transaction if past cases are requested, and at least four customers if evaluation cases are requested; invalid sizes are rejected before output is changed.
 
 This data and its labels are generated examples, not an independently reviewed evaluation or a measured pass rate. Re-running the generator replaces `data/disputes.db`, `data/policies.json`, `data/past_cases.json`, and `evals/cases.json`. Avoid running it while requests or evaluations are in progress.
+
+## Deploying the website on Vercel
+
+Import this repository as a Next.js project and leave the Output Directory override disabled. The repository's `vercel.json` selects the Next.js framework preset and its default build output. If the project previously specified `public` as the output directory, remove that override in Vercel project settings and redeploy.
+
+This deploys the frontend only. The FastAPI agent currently runs separately on localhost and is not deployed by this configuration. To use the interactive demo from a hosted site, deploy and secure the backend separately, configure its allowed frontend origin, and set `NEXT_PUBLIC_API_URL` to its HTTPS address in Vercel before rebuilding. Never expose `OPENAI_API_KEY` as a `NEXT_PUBLIC_` variable.
