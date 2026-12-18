@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import ReadAlong from './read-along';
+import useWakeNotice from '../use-wake-notice';
 import { RevealHeading, AssistantState, GlassInsight, ReviewQueue, OutcomeRing, ReviewChart } from './experience';
 import './dashboard.css';
 
@@ -26,6 +27,7 @@ export default function Dashboard() {
   const [busy, setBusy] = useState(false);
   const [runningId, setRunningId] = useState(null);
   const [error, setError] = useState('');
+  const wake = useWakeNotice();
   const timer = useRef(null);
   const mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; clearTimeout(timer.current); }; }, []);
@@ -38,9 +40,11 @@ export default function Dashboard() {
     if (busy) return;
     setBusy(true); setRunningId(item.dispute_id); setError('');
     const { label, amount, ...dispute } = item;
+    wake.start();
     setJobs(current => ({ ...current, [item.dispute_id]: { status: 'queued', stages: {} } }));
     try {
       const response = await fetch(`${API}/api/reviews`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dispute) });
+      wake.stop();
       if (!response.ok) throw new Error(response.status === 429 ? 'The review queue is full. Try again shortly.' : 'The review could not be started.');
       const { job_id } = await response.json();
       let attempts = 0;
@@ -59,8 +63,9 @@ export default function Dashboard() {
       };
       await poll();
     } catch (err) {
+      wake.stop();
       if (mounted.current) {
-        const message = err instanceof TypeError ? 'The agent API is not reachable. Start the local backend or configure the hosted API URL.' : err.message;
+        const message = err instanceof TypeError ? 'The review service could not be reached. Please try again shortly.' : err.message;
         setError(message);
         setJobs(current => ({ ...current, [dispute.dispute_id]: { status: 'failed', stages: {}, error: message } }));
         setBusy(false); setRunningId(null);
@@ -77,7 +82,7 @@ export default function Dashboard() {
         <div className="workspace-grid"><section className="case-panel dash-panel" id="cases"><div className="panel-head"><div><span className="dash-label">YOUR QUEUE</span><h2>Disputes <span>{samples.length}</span></h2><p>Choose a synthetic case to explore.</p></div><span className="panel-chip">Sample cases</span></div><div className="case-list-head"><span>CASE / CLAIM</span><span>AMOUNT</span><span>STATUS</span></div><div className="dash-cases"><ReviewQueue samples={samples} jobs={jobs} selected={selected} onSelect={index => { setSelected(index); setError(''); }} /></div><div className="case-panel-foot"><span>{samples.length} synthetic sample disputes</span><span>SELECT A CASE TO REVIEW ↗</span></div></section>
           <GlassInsight /></div>
         <div className="analytics-grid"><OutcomeRing jobs={jobs} /><ReviewChart events={reviewEvents} /></div><section className="review-workspace dash-panel" id="review"><div className="review-head"><div><span className="dash-label">REVIEW WORKSPACE</span><h2>Look closer<span>.</span></h2><p>Selected case · {item.dispute_id}</p></div><button className="dash-primary" type="button" disabled={busy} onClick={runReview}>{busy ? 'Review in progress…' : job ? 'Run review again' : 'Run agent review'} <span>↗</span></button></div><div className="review-columns"><div className="claim-card"><span className="dash-label">CUSTOMER CLAIM</span><blockquote>“{item.claim}”</blockquote><div className="claim-meta"><div><small>CASE TYPE</small><strong>{item.label}</strong></div><div><small>AMOUNT</small><strong>{item.amount}</strong></div><div><small>DATA SOURCE</small><strong>Synthetic</strong></div></div></div><div className="agent-progress"><div className="agent-progress-head"><div><span className="dash-label">AGENT ACTIVITY</span><h3>Review progress</h3></div><span className={`activity-pill ${job?.status || ''}`}>{job?.status === 'complete' ? 'Ready for human review' : job?.status === 'failed' ? 'Review stopped' : job ? 'In progress' : 'Not started'}</span></div><ol>{stages.map(([id, name, description]) => { const state = job?.stages?.[id] || 'pending'; return <li key={id}><span className={`agent-icon ${state}`} aria-hidden="true">{state === 'complete' ? '✓' : state === 'failed' ? '!' : state === 'running' ? '⋯' : '○'}</span><span><strong>{name}</strong><small>{state === 'complete' ? 'Complete' : state === 'failed' ? 'Could not complete' : state === 'running' ? 'In progress' : description}</small></span></li>; })}</ol></div></div>
-          <div aria-live="polite">{busy && runningId === item.dispute_id && <div className="thinking-state" role="status"><div className="thinking-head"><span className="assistant-orb" aria-hidden="true"><i /><i /><i /></span><strong>Arbiter assistant</strong><span>REVIEWING</span></div><div className="thinking-dots" aria-hidden="true"><i /><i /><i /></div><p>Gathering and checking the evidence…</p></div>}{error && <p className="dash-error" role="alert">{error}</p>}{job?.status === 'failed' && <p className="dash-error" role="alert"><strong>Review stopped.</strong> {job.error} No reply was sent.</p>}{result && <div className="outcome"><div className="outcome-header"><div><span className="dash-label">RECOMMENDED OUTCOME</span><h3>{result.decision}<span>Ready for human review</span></h3></div><span className="outcome-model">{result.model}</span></div><ReadAlong text={result.reason} /><div className="outcome-details"><div><span className="dash-label">POLICY CITED</span><p>{result.policy_cited || 'Not available'}</p></div><div><span className="dash-label">DRAFT REPLY</span><p>{result.draft?.text || 'No draft available.'}</p></div></div><details className="evidence-details"><summary>View tool evidence</summary><pre>{JSON.stringify(result.evidence, null, 2)}</pre></details><p className="human-note">A reviewer must decide what happens next. This demo does not send replies or move money.</p></div>}</div>
+          <div aria-live="polite">{wake.waiting && runningId === item.dispute_id && <p className="wake-notice"><strong>Connecting to the review service…</strong><br />The server may be waking up after inactivity. This can take about a minute; your review will start automatically when it is ready.</p>}{busy && runningId === item.dispute_id && <div className="thinking-state" role="status"><div className="thinking-head"><span className="assistant-orb" aria-hidden="true"><i /><i /><i /></span><strong>Arbiter assistant</strong><span>REVIEWING</span></div><div className="thinking-dots" aria-hidden="true"><i /><i /><i /></div><p>{wake.waiting ? 'Waiting for the review service…' : 'Gathering and checking the evidence…'}</p></div>}{error && <p className="dash-error" role="alert">{error}</p>}{job?.status === 'failed' && <p className="dash-error" role="alert"><strong>Review stopped.</strong> {job.error} No reply was sent.</p>}{result && <div className="outcome"><div className="outcome-header"><div><span className="dash-label">RECOMMENDED OUTCOME</span><h3>{result.decision}<span>Ready for human review</span></h3></div><span className="outcome-model">{result.model}</span></div><ReadAlong text={result.reason} /><div className="outcome-details"><div><span className="dash-label">POLICY CITED</span><p>{result.policy_cited || 'Not available'}</p></div><div><span className="dash-label">DRAFT REPLY</span><p>{result.draft?.text || 'No draft available.'}</p></div></div><details className="evidence-details"><summary>View tool evidence</summary><pre>{JSON.stringify(result.evidence, null, 2)}</pre></details><p className="human-note">A reviewer must decide what happens next. This demo does not send replies or move money.</p></div>}</div>
         </section><footer className="dash-footer"><span>Arbiter is an independent portfolio prototype. All data is synthetic.</span><Link href="/">About this project ↗</Link></footer></div>
     </main>
   </div>;
