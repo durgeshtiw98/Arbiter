@@ -31,7 +31,7 @@ export function GlassInsight() {
     update(); window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule); media.addEventListener('change', schedule);
     return () => { window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); media.removeEventListener('change', schedule); if (frame) cancelAnimationFrame(frame); };
   }, []);
-  return <Link href="/#how-it-works" className="graphic-insight" ref={card}><div className="graphic-art" ref={art} aria-hidden="true"><span>HUMAN<br />IN THE<br />LOOP<span>.</span></span><i /><b /></div><div className="graphic-caption"><div><small>HOW IT WORKS</small><strong>People make the final call.</strong><span>Evidence first · Always reviewable</span></div><span className="graphic-arrow" aria-hidden="true">↗</span></div></Link>;
+  return <Link href="/#how-it-works" className="graphic-insight" ref={card}><div className="graphic-art" ref={art} aria-hidden="true"><div className="insight-orb"><span>✳</span></div></div><div className="graphic-caption"><div><small>THE ARBITER APPROACH</small><strong>Made for thoughtful decisions.</strong><span>Evidence comes first. People make the final call.</span><span className="insight-link">See how it works <span aria-hidden="true">↗</span></span></div></div></Link>;
 }
 
 function SwipeCase({ sample, index, status, selected, onSelect, onHide }) {
