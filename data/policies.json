@@ -1,0 +1,51 @@
+[
+  {
+    "rule_id": "REF-30",
+    "description": "Physical goods not received within the refund window.",
+    "category": "physical_goods",
+    "window_days": 30,
+    "approval_limit_usd": 500
+  },
+  {
+    "rule_id": "REF-14",
+    "description": "Digital goods not received within the refund window.",
+    "category": "digital_goods",
+    "window_days": 14,
+    "approval_limit_usd": 500
+  },
+  {
+    "rule_id": "REF-60",
+    "description": "Services not provided within the refund window.",
+    "category": "services",
+    "window_days": 60,
+    "approval_limit_usd": 500
+  },
+  {
+    "rule_id": "REJ-DELIVERED",
+    "description": "Reject when delivery or provision was confirmed.",
+    "category": "all",
+    "window_days": null,
+    "approval_limit_usd": 500
+  },
+  {
+    "rule_id": "ESC-LIMIT",
+    "description": "Escalate amounts above the approval limit.",
+    "category": "all",
+    "window_days": null,
+    "approval_limit_usd": 500
+  },
+  {
+    "rule_id": "ESC-REPEAT",
+    "description": "Escalate three or more disputes in the past twelve months or a refund rate above one half.",
+    "category": "all",
+    "window_days": null,
+    "approval_limit_usd": 500
+  },
+  {
+    "rule_id": "ESC-MISSING",
+    "description": "Escalate missing or conflicting required information.",
+    "category": "all",
+    "window_days": null,
+    "approval_limit_usd": 500
+  }
+]

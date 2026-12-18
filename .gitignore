@@ -1,0 +1,15 @@
+node_modules
+.next
+.env*
+__pycache__/
+*.pyc
+.venv/
+data/disputes.db
+data/cases.json
+drafts/
+logs/
+evals/results.csv
+evals/latest-review.json
+evals/published.json
+.DS_Store
+.pytest_cache/

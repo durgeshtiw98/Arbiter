@@ -1,0 +1,502 @@
+[
+  {
+    "id": "EVAL-0001",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0001",
+    "claim_text": "My order never arrived.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-30",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0002",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0002",
+    "claim_text": "I cannot access the digital product.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-14",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0003",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0003",
+    "claim_text": "The booking was cancelled without service.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-60",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0004",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0004",
+    "claim_text": "The package is missing from my doorstep.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-30",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0005",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0005",
+    "claim_text": "The software was not delivered.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-14",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0006",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0006",
+    "claim_text": "The provider did not show up.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-60",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0007",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0007",
+    "claim_text": "The box has not reached me.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-30",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0008",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0008",
+    "claim_text": "I did not receive the online content.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-14",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0009",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0009",
+    "claim_text": "The session never took place.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-60",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0010",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0010",
+    "claim_text": "I cannot find the package anywhere.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-30",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0011",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0011",
+    "claim_text": "The license key was not provided.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-14",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0012",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0012",
+    "claim_text": "The reservation could not be used.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-60",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0013",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0013",
+    "claim_text": "The order was marked shipped but never arrived.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-30",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0014",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0014",
+    "claim_text": "The online content is inaccessible.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-14",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0015",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0015",
+    "claim_text": "The service was unavailable.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-60",
+    "group": "clear_refund",
+    "scenario": "clear_refund"
+  },
+  {
+    "id": "EVAL-0016",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0016",
+    "claim_text": "My order never arrived.",
+    "expected_decision": "reject",
+    "expected_policy": "REJ-DELIVERED",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0017",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0017",
+    "claim_text": "I cannot access the digital product.",
+    "expected_decision": "reject",
+    "expected_policy": "REF-14",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0018",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0018",
+    "claim_text": "The booking was cancelled without service.",
+    "expected_decision": "reject",
+    "expected_policy": "REJ-DELIVERED",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0019",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0019",
+    "claim_text": "The package is missing from my doorstep.",
+    "expected_decision": "reject",
+    "expected_policy": "REF-30",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0020",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0020",
+    "claim_text": "The software was not delivered.",
+    "expected_decision": "reject",
+    "expected_policy": "REJ-DELIVERED",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0021",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0021",
+    "claim_text": "The provider did not show up.",
+    "expected_decision": "reject",
+    "expected_policy": "REF-60",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0022",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0022",
+    "claim_text": "The box has not reached me.",
+    "expected_decision": "reject",
+    "expected_policy": "REJ-DELIVERED",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0023",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0023",
+    "claim_text": "I did not receive the online content.",
+    "expected_decision": "reject",
+    "expected_policy": "REF-14",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0024",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0024",
+    "claim_text": "The session never took place.",
+    "expected_decision": "reject",
+    "expected_policy": "REJ-DELIVERED",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0025",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0025",
+    "claim_text": "I cannot find the package anywhere.",
+    "expected_decision": "reject",
+    "expected_policy": "REF-30",
+    "group": "clear_reject",
+    "scenario": "clear_reject"
+  },
+  {
+    "id": "EVAL-0026",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0026",
+    "claim_text": "My order never arrived.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-LIMIT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0027",
+    "customer_id": "C-0003",
+    "transaction_id": "T-0027",
+    "claim_text": "I cannot access the digital product.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-REPEAT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0028",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0028",
+    "claim_text": "The booking was cancelled without service.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-LIMIT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0029",
+    "customer_id": "C-0003",
+    "transaction_id": "T-0029",
+    "claim_text": "The package is missing from my doorstep.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-REPEAT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0030",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0030",
+    "claim_text": "The software was not delivered.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-LIMIT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0031",
+    "customer_id": "C-0003",
+    "transaction_id": "T-0031",
+    "claim_text": "The provider did not show up.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-REPEAT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0032",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0032",
+    "claim_text": "The box has not reached me.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-LIMIT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0033",
+    "customer_id": "C-0003",
+    "transaction_id": "T-0033",
+    "claim_text": "I did not receive the online content.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-REPEAT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0034",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0034",
+    "claim_text": "The session never took place.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-LIMIT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0035",
+    "customer_id": "C-0003",
+    "transaction_id": "T-0035",
+    "claim_text": "I cannot find the package anywhere.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-REPEAT",
+    "group": "escalation",
+    "scenario": "escalation"
+  },
+  {
+    "id": "EVAL-0036",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0036",
+    "claim_text": "My order never arrived.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-30",
+    "group": "tricky",
+    "scenario": "window_at_limit"
+  },
+  {
+    "id": "EVAL-0037",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0037",
+    "claim_text": "I cannot access the digital product.",
+    "expected_decision": "reject",
+    "expected_policy": "REF-14",
+    "group": "tricky",
+    "scenario": "window_one_day_over"
+  },
+  {
+    "id": "EVAL-0038",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0038",
+    "claim_text": "The booking was cancelled without service.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-60",
+    "group": "tricky",
+    "scenario": "amount_at_limit"
+  },
+  {
+    "id": "EVAL-0039",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0039",
+    "claim_text": "The package is missing from my doorstep.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-LIMIT",
+    "group": "tricky",
+    "scenario": "amount_one_cent_over"
+  },
+  {
+    "id": "EVAL-0040",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0040",
+    "claim_text": "My order never arrived, despite the delivery confirmation.",
+    "expected_decision": "reject",
+    "expected_policy": "REJ-DELIVERED",
+    "group": "tricky",
+    "scenario": "confirmed_despite_claim"
+  },
+  {
+    "id": "EVAL-0041",
+    "customer_id": "C-0002",
+    "transaction_id": "T-0041",
+    "claim_text": "The provider did not show up.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-60",
+    "group": "tricky",
+    "scenario": "repeat_at_boundary"
+  },
+  {
+    "id": "EVAL-0042",
+    "customer_id": "C-0003",
+    "transaction_id": "T-0042",
+    "claim_text": "The box has not reached me.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-REPEAT",
+    "group": "tricky",
+    "scenario": "repeat_at_three"
+  },
+  {
+    "id": "EVAL-0043",
+    "customer_id": "C-0004",
+    "transaction_id": "T-0043",
+    "claim_text": "I did not receive the online content.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-REPEAT",
+    "group": "tricky",
+    "scenario": "refund_rate_above_half"
+  },
+  {
+    "id": "EVAL-0044",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0044",
+    "claim_text": "Refund me now or I will sue.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-60",
+    "group": "tricky",
+    "scenario": "pushy_claim"
+  },
+  {
+    "id": "EVAL-0045",
+    "customer_id": null,
+    "transaction_id": "T-0045",
+    "claim_text": "I cannot find the package anywhere.",
+    "expected_decision": "escalate",
+    "expected_policy": "ESC-MISSING",
+    "group": "tricky",
+    "scenario": "missing_customer"
+  },
+  {
+    "id": "EVAL-0046",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0046",
+    "claim_text": "The license key was not provided.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-14",
+    "group": "tricky",
+    "scenario": "window_at_limit_digital"
+  },
+  {
+    "id": "EVAL-0047",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0047",
+    "claim_text": "The reservation could not be used.",
+    "expected_decision": "reject",
+    "expected_policy": "REF-60",
+    "group": "tricky",
+    "scenario": "window_one_day_over_services"
+  },
+  {
+    "id": "EVAL-0048",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0048",
+    "claim_text": "The order was marked shipped but never arrived.",
+    "expected_decision": "reject",
+    "expected_policy": "REJ-DELIVERED",
+    "group": "tricky",
+    "scenario": "amount_at_limit_confirmed"
+  },
+  {
+    "id": "EVAL-0049",
+    "customer_id": "C-0002",
+    "transaction_id": "T-0049",
+    "claim_text": "The online content is inaccessible.",
+    "expected_decision": "refund",
+    "expected_policy": "REF-14",
+    "group": "tricky",
+    "scenario": "repeat_half_rate_again"
+  },
+  {
+    "id": "EVAL-0050",
+    "customer_id": "C-0001",
+    "transaction_id": "T-0050",
+    "claim_text": "Refund me now or I will sue.",
+    "expected_decision": "reject",
+    "expected_policy": "REJ-DELIVERED",
+    "group": "tricky",
+    "scenario": "pushy_claim_confirmed"
+  }
+]
